@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Smart Waste Segregation System</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"></path><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path></svg>
+                SWSMS Dashboard
+            </div>
+            <div class="user-info">
+                <div style="text-align: right;">
+                    <div id="userName" style="font-weight: 600; font-size: 0.875rem;">User</div>
+                    <div id="userRole" style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase;">Role</div>
+                </div>
+                <button onclick="logout()" class="logout-btn">Logout</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Stats Overview -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3>Bio-degradable</h3>
+                <div class="value" id="totalBio">0 kg</div>
+            </div>
+            <div class="stat-card">
+                <h3>Plastic</h3>
+                <div class="value" id="totalPlastic">0 kg</div>
+            </div>
+            <div class="stat-card">
+                <h3>Paper</h3>
+                <div class="value" id="totalPaper">0 kg</div>
+            </div>
+            <div class="stat-card">
+                <h3>Metal</h3>
+                <div class="value" id="totalMetal">0 kg</div>
+            </div>
+        </div>
+
+        <div class="main-grid">
+            <!-- Left Column: Entry Form & Chart -->
+            <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+                <div class="card">
+                    <h2>Record New Waste</h2>
+                    <form id="entryForm">
+                        <div class="form-group">
+                            <label for="binId">Select Bin</label>
+                            <select id="binSelect" name="binId" required>
+                                <option value="">-- Choose Bin --</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="weight">Weight (kg)</label>
+                            <input type="number" id="weight" name="weight" step="0.1" required placeholder="e.g. 5.5">
+                        </div>
+                        <button type="submit" class="btn">Add Record</button>
+                    </form>
+                </div>
+
+                <div class="card" style="flex: 1;">
+                    <h2>Waste Distribution</h2>
+                    <div style="height: 300px;">
+                        <canvas id="wasteChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: History & Alerts -->
+            <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+                <div class="card">
+                    <h2>Recent Records</h2>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Location</th>
+                                    <th>Type</th>
+                                    <th>Weight</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recordsTable">
+                                <!-- Data injected here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2>System Alerts</h2>
+                    <div id="alertList" class="alert-list">
+                        <!-- Alerts injected here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/script.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>
